@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Link Pehle</string>
+    <string name="opened_link_label">Check with Link Pehle</string>
+    <string name="notification_listener_label">Link Pehle link checks</string>
+</resources>

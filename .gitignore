@@ -1,0 +1,16 @@
+.gradle/
+build/
+app/build/
+local.properties
+.idea/
+*.iml
+.DS_Store
+
+# Release and signing artifacts, never commit
+*.apk
+*.aab
+*.jks
+*.keystore
+*service-account*.json
+*-key.json
+.cache/

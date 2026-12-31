@@ -1,0 +1,343 @@
+# Link Pehle - Official Company and Domain Registry (production data, format lp-registry/1)
+#
+# Rules for every entry:
+#  - VERIFIED needs at least one official SOURCE (COMPANY_WEBSITE, OFFICIAL_ANNOUNCEMENT or
+#    REGULATOR_NOTICE) that was actually read on the CHECKED date. PUBLIC_CORROBORATION alone never verifies.
+#  - An approved subdomain is listed only if it was actually seen on an official page (checked date in notes).
+#  - Anything not confirmed stays PENDING. Nothing here is copied from memory or guessed.
+#
+# Not included on purpose:
+#  - irctc.com: appears only in third-party listings; no official source found. Not verified.
+#  - amazon.com: global parent domain; not part of the Amazon India entry.
+#  - flipkart.in and other group or CDN domains: not verified.
+#  - Brands not listed here: they are not checked by the identity engine.
+#
+# To update: see docs/OFFICIAL_REGISTRY.md. Never edit a VERIFIED entry without a new SOURCE.
+
+FORMAT: lp-registry/1
+REGISTRY_VERSION: 2026.12.29-1
+GENERATED_ON: 2026-12-29
+MAX_REVIEW_AGE_DAYS: 365
+
+COMPANY
+id: sbi
+name: State Bank of India
+brand_tokens: sbi
+status: VERIFIED
+official_website: https://sbi.bank.in/
+verified_on: 2026-12-29
+last_reviewed: 2026-12-29
+valid_until: 2027-06-30
+notes: Corporate website is sbi.bank.in (read 2026-12-29). The legacy sbi.co.in shows a migration notice pointing to sbi.bank.in. RBI circular RBI/2025-26/28 (22 Apr 2025) requires the .bank.in move; the circular text itself was not re-read for this entry, so it is not used as a source.
+DOMAIN
+domain: sbi.bank.in
+role: PRIMARY
+subdomains: onlinesbi, retail, yonoretail, yonobusiness
+notes: Subdomains seen as links on onlinesbi.sbi (read 2026-12-29). crh, qms, fastag, remit, cmp, prepaid, rewardz, nxtgengbss were NOT observed and are not approved.
+DOMAIN
+domain: sbi.co.in
+role: LEGACY
+subdomains:
+notes: Legacy corporate domain. Read 2026-12-29: shows a migration notice and points to sbi.bank.in.
+DOMAIN
+domain: onlinesbi.sbi
+role: LEGACY
+subdomains:
+notes: Read 2026-12-29: login page that links to *.sbi.bank.in services.
+SOURCE
+url: https://sbi.bank.in/
+publisher: State Bank of India
+title: SBI - official corporate website (sbi.bank.in)
+kind: COMPANY_WEBSITE
+checked_on: 2026-12-29
+SOURCE
+url: https://sbi.co.in/redirect/
+publisher: State Bank of India
+title: SBI notice - corporate website migrated to https://sbi.bank.in
+kind: OFFICIAL_ANNOUNCEMENT
+checked_on: 2026-12-29
+SOURCE
+url: https://onlinesbi.sbi/
+publisher: State Bank of India
+title: OnlineSBI login page (links to *.sbi.bank.in services)
+kind: COMPANY_WEBSITE
+checked_on: 2026-12-29
+
+COMPANY
+id: hdfc-bank
+name: HDFC Bank Limited
+brand_tokens: hdfc, hdfcbank
+status: VERIFIED
+official_website: https://www.hdfc.bank.in/
+verified_on: 2026-12-29
+last_reviewed: 2026-12-29
+valid_until: 2027-06-30
+notes: HDFC Bank states on its own site that www.hdfc.bank.in is its new official website (read 2026-12-29). hdfcbank.com forwards there.
+DOMAIN
+domain: hdfc.bank.in
+role: PRIMARY
+subdomains: now
+notes: now.hdfc.bank.in is the NetBanking URL, stated on www.hdfc.bank.in/now-hdfc-bank (read 2026-12-29). Other subdomains were NOT observed and are not approved.
+DOMAIN
+domain: hdfcbank.com
+role: LEGACY
+subdomains:
+notes: Older domain. Forwards to www.hdfc.bank.in (read 2026-12-29).
+SOURCE
+url: https://www.hdfc.bank.in/
+publisher: HDFC Bank Limited
+title: HDFC Bank - official website (www.hdfc.bank.in)
+kind: COMPANY_WEBSITE
+checked_on: 2026-12-29
+SOURCE
+url: https://www.hdfc.bank.in/important-messages/all-new-website
+publisher: HDFC Bank Limited
+title: HDFC Bank - "our new official website is www.hdfc.bank.in"
+kind: COMPANY_WEBSITE
+checked_on: 2026-12-29
+SOURCE
+url: https://www.hdfc.bank.in/now-hdfc-bank
+publisher: HDFC Bank Limited
+title: HDFC Bank - NetBanking URL is now https://now.hdfc.bank.in
+kind: COMPANY_WEBSITE
+checked_on: 2026-12-29
+
+COMPANY
+id: irctc
+name: Indian Railway Catering and Tourism Corporation (IRCTC)
+brand_tokens: irctc
+status: VERIFIED
+official_website: https://www.irctc.co.in/
+verified_on: 2026-12-29
+last_reviewed: 2026-12-29
+valid_until: 2027-06-30
+notes: The IRCTC portal page shows www.irctc.co.in and "designed and hosted by CRIS" (read 2026-12-29). irctc.com is NOT verified here.
+DOMAIN
+domain: irctc.co.in
+role: PRIMARY
+subdomains:
+notes: No subdomain was confirmed as an official approved service. air, hotels, ecatering, bus and ftr were NOT observed and are not approved.
+SOURCE
+url: https://www.irctc.co.in/nget/train-search
+publisher: IRCTC
+title: IRCTC - train search page (footer: www.irctc.co.in, designed and hosted by CRIS)
+kind: COMPANY_WEBSITE
+checked_on: 2026-12-29
+SOURCE
+url: https://www.irctctourism.com/LoungeHTML/aboutUs_popup.htm
+publisher: IRCTC Tourism (search snippet, not re-read in full)
+title: IRCTC Tourism - "IRCTC web enabled reservation site is www.irctc.co.in"
+kind: PUBLIC_CORROBORATION
+checked_on: 2026-12-29
+
+COMPANY
+id: amazon-in
+name: Amazon India (amazon.in)
+brand_tokens: amazon
+status: PENDING
+official_website: https://www.amazon.in/
+notes: PENDING on 2026-12-29. The amazon.in homepage loads, but it does not state its operator. The Conditions of Use page that names Amazon Seller Services Private Limited was seen only in a search result, and re-fetching it failed on 2026-12-29. Re-check before marking VERIFIED. Not used for identity decisions until then.
+DOMAIN
+domain: amazon.in
+role: PRIMARY
+subdomains:
+notes: Not verified. No subdomain approved.
+SOURCE
+url: https://www.amazon.in/gp/help/customer/display.html?nodeId=GLSBYFE9MGKKQXXM
+publisher: Amazon Seller Services Private Limited (per search snippet)
+title: Amazon.in - Conditions of Use (operator statement; re-fetch failed 2026-12-29)
+kind: PUBLIC_CORROBORATION
+checked_on: 2026-12-29
+
+COMPANY
+id: flipkart
+name: Flipkart (Flipkart Internet Private Limited)
+brand_tokens: flipkart
+status: VERIFIED
+official_website: https://www.flipkart.com/
+verified_on: 2026-12-29
+last_reviewed: 2026-12-29
+valid_until: 2027-06-30
+notes: Flipkart's Terms of Use (read 2026-12-29) state that www.flipkart.com and seller.flipkart.com are owned and operated by Flipkart Internet Private Limited.
+DOMAIN
+domain: flipkart.com
+role: PRIMARY
+subdomains: seller
+notes: seller.flipkart.com is named as the Seller portal in Flipkart's Terms of Use (read 2026-12-29). affiliate.flipkart.com was seen only in a search result and is NOT approved.
+SOURCE
+url: https://seller.flipkart.com/seller-blog/terms-of-use
+publisher: Flipkart Internet Private Limited
+title: Flipkart Terms of Use (www.flipkart.com owned and operated by Flipkart Internet Private Limited)
+kind: COMPANY_WEBSITE
+checked_on: 2026-12-29
+SOURCE
+url: https://www.flipkart.com/
+publisher: Flipkart Internet Private Limited
+title: Flipkart - online shopping site (www.flipkart.com)
+kind: COMPANY_WEBSITE
+checked_on: 2026-12-29
+
+COMPANY
+id: paytm
+name: One97 Communications Limited (Paytm)
+brand_tokens: paytm
+status: VERIFIED
+official_website: https://paytm.com/
+verified_on: 2026-12-29
+last_reviewed: 2026-12-29
+valid_until: 2027-06-30
+notes: Paytm Terms and Conditions (read 2026-12-29) state that One97 Communications Limited runs paytm.com. Other paytm.* hosts seen only in search results are NOT approved.
+DOMAIN
+domain: paytm.com
+role: PRIMARY
+subdomains:
+notes: No subdomain was observed on an official page. business.paytm.com, tocom.paytm.com and connectplus.paytm.com were seen only in search results and are NOT approved.
+SOURCE
+url: https://paytm.com/company/terms-and-conditions
+publisher: One97 Communications Limited
+title: Paytm Terms and Conditions (names One97 Communications Limited as operator of paytm.com)
+kind: COMPANY_WEBSITE
+checked_on: 2026-12-29
+
+COMPANY
+id: axis-bank
+name: Axis Bank Limited
+brand_tokens: axis, axisbank
+status: VERIFIED
+official_website: https://www.axis.bank.in/
+verified_on: 2026-12-29
+last_reviewed: 2026-12-29
+valid_until: 2027-06-30
+notes: Axis Bank's stock-exchange filing AXIS/CO/CS/380/2025-26 dated 31 Oct 2025 (read 2026-12-29) says the website changed from www.axisbank.com to www.axis.bank.in. The homepage www.axis.bank.in was read on 2026-12-29.
+DOMAIN
+domain: axis.bank.in
+role: PRIMARY
+subdomains: application, leap, juno
+notes: application.axis.bank.in, leap.axis.bank.in and juno.axis.bank.in were seen as links on www.axis.bank.in (read 2026-12-29). Other subdomains are NOT approved.
+DOMAIN
+domain: axisbank.com
+role: LEGACY
+subdomains:
+notes: Per the 31 Oct 2025 filing, www.axisbank.com redirects automatically to www.axis.bank.in. The redirect was not re-observed on 2026-12-29.
+SOURCE
+url: https://www.bseindia.com/xml-data/corpfiling/AttachHis/1f43fdde-3881-4bd8-baa5-e6835f9dbbd1.pdf
+publisher: Axis Bank Limited
+title: Axis Bank filing AXIS/CO/CS/380/2025-26 - Change in domain name of the Bank website (31 Oct 2025)
+kind: OFFICIAL_ANNOUNCEMENT
+checked_on: 2026-12-29
+SOURCE
+url: https://www.axis.bank.in/
+publisher: Axis Bank Limited
+title: Axis Bank - Personal, Internet and Corporate Banking (www.axis.bank.in)
+kind: COMPANY_WEBSITE
+checked_on: 2026-12-29
+
+COMPANY
+id: icici-bank
+name: ICICI Bank
+brand_tokens: icici, icicibank
+status: VERIFIED
+official_website: https://www.icici.bank.in/
+verified_on: 2026-12-29
+last_reviewed: 2026-12-29
+valid_until: 2027-06-30
+notes: The homepage www.icici.bank.in (read 2026-12-29) is the ICICI Bank site. Its links point to retailnetbanking.icici.bank.in for net banking. Legal entity name was not stated on the page read, so only the display name is used. icicibank.com is NOT added because no official redirect page was read.
+DOMAIN
+domain: icici.bank.in
+role: PRIMARY
+subdomains: retailnetbanking
+notes: retailnetbanking.icici.bank.in was seen as a link on www.icici.bank.in (read 2026-12-29). Other subdomains are NOT approved.
+SOURCE
+url: https://www.icici.bank.in/
+publisher: ICICI Bank
+title: ICICI Bank - Personal, Business, Corporate and NRI Banking Online (www.icici.bank.in)
+kind: COMPANY_WEBSITE
+checked_on: 2026-12-29
+
+COMPANY
+id: phonepe
+name: PhonePe Limited
+brand_tokens: phonepe
+status: VERIFIED
+official_website: https://www.phonepe.com/
+verified_on: 2026-12-29
+last_reviewed: 2026-12-29
+valid_until: 2027-06-30
+notes: PhonePe's General Terms (read 2026-12-29) name PhonePe Limited (formerly PhonePe Private Limited), registered office in Bengaluru, and state that www.phonepe.com is the PhonePe website.
+DOMAIN
+domain: phonepe.com
+role: PRIMARY
+subdomains:
+notes: No subdomain was observed on the pages read. None approved.
+SOURCE
+url: https://www.phonepe.com/terms-conditions/general/
+publisher: PhonePe Limited
+title: PhonePe General Terms and Conditions (names PhonePe Limited; www.phonepe.com is the PhonePe website)
+kind: COMPANY_WEBSITE
+checked_on: 2026-12-29
+
+COMPANY
+id: google
+name: Google LLC
+brand_tokens: google
+status: VERIFIED
+official_website: https://www.google.com/
+verified_on: 2026-12-29
+last_reviewed: 2026-12-29
+valid_until: 2027-06-30
+notes: Google Terms of Service (read 2026-12-29) state that Google services are provided by Google LLC, and that "Google" means Google LLC and its affiliates. The terms page is hosted at policies.google.com. Google Pay is a separate service under different Indian entities in its own terms; pay.google.com is NOT approved here.
+DOMAIN
+domain: google.com
+role: PRIMARY
+subdomains: policies
+notes: policies.google.com hosts the Google Terms of Service read on 2026-12-29. Other Google subdomains are NOT approved by this entry.
+SOURCE
+url: https://policies.google.com/terms
+publisher: Google LLC
+title: Google Terms of Service (service provider: Google LLC)
+kind: COMPANY_WEBSITE
+checked_on: 2026-12-29
+
+COMPANY
+id: microsoft
+name: Microsoft Corporation
+brand_tokens: microsoft
+status: VERIFIED
+official_website: https://www.microsoft.com/
+verified_on: 2026-12-29
+last_reviewed: 2026-12-29
+valid_until: 2027-06-30
+notes: The Microsoft Services Agreement (published 30 Jul 2026, read 2026-12-29), section 10(d), names Microsoft Corporation as the contracting entity for free Services in Asia. Paid Services in India are contracted with a different entity (Microsoft Regional Sales Pte Ltd, Singapore, per section 10(d)); that entity is not added as a brand domain. The India-specific clause was not read in full.
+DOMAIN
+domain: microsoft.com
+role: PRIMARY
+subdomains: support, learn
+notes: support.microsoft.com (section 4) and learn.microsoft.com/lifecycle (section 4) are named on the Microsoft Services Agreement read on 2026-12-29. Other subdomains are NOT approved.
+SOURCE
+url: https://www.microsoft.com/en-in/servicesagreement
+publisher: Microsoft Corporation
+title: Microsoft Services Agreement (sections 4 and 10)
+kind: COMPANY_WEBSITE
+checked_on: 2026-12-29
+
+COMPANY
+id: apple
+name: Apple Inc.
+brand_tokens: apple
+status: VERIFIED
+official_website: https://www.apple.com/
+verified_on: 2026-12-29
+last_reviewed: 2026-12-29
+valid_until: 2027-06-30
+notes: Apple Website Terms of Use (read 2026-12-29) state that the Site at www.apple.com and its associated sites is the property of Apple Inc. Apple Media Services and App Store terms name other Apple entities by region (for example Apple Distribution International Ltd. for EMEIA customers); those entities are NOT added here.
+DOMAIN
+domain: apple.com
+role: PRIMARY
+subdomains:
+notes: No subdomain was observed on the Website Terms of Use page. None approved.
+SOURCE
+url: https://www.apple.com/legal/internet-services/terms/site.html
+publisher: Apple Inc.
+title: Apple Website Terms of Use (Site is the property of Apple Inc.)
+kind: COMPANY_WEBSITE
+checked_on: 2026-12-29
